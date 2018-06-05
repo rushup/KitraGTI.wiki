@@ -39,7 +39,7 @@ Check the [datasheet](https://github.com/rushup/KitraGTI/tree/master/Datasheets)
 
 - Set the BOOT switch pin ON
 
-   ![switch](getting-started-res\switch.png)
+   ![switch](https://raw.githubusercontent.com/wiki/rushup/kitraGTI/getting-started-res/switch.png)
 
 -  Plug the antennas
 
@@ -49,7 +49,7 @@ Check the [datasheet](https://github.com/rushup/KitraGTI/tree/master/Datasheets)
 
 -  Plug an [USB TTL converter](https://www.amazon.it/Adafruit-954-Serial-interface-adapter/dp/B00CNUH6QG) to the debug strip. If you don't have one you can also plug a keyboard into the USB, and the HDMI to a monitor, but you won't see progress information during the programming.
 
-   ![debug](getting-started-res\debug.png)
+   ![debug](https://raw.githubusercontent.com/wiki/rushup/kitraGTI/getting-started-res/debug.png)
 
 
 - Open the serial terminal on the PC and select the COM port of the device.
@@ -58,7 +58,7 @@ Check the [datasheet](https://github.com/rushup/KitraGTI/tree/master/Datasheets)
 
   Control Panel->Device Manager
 
-  ![](https://raw.githubusercontent.com/wiki/rushup/kitra530/getting-started-res/img3.2.1.jpg)
+  ![](https://raw.githubusercontent.com/wiki/rushup/kitraGTI/getting-started-res/img3.2.1.jpg)
 
   Select Serial COMX in Tera Term with baudrate set to 115200.
 
@@ -86,7 +86,7 @@ If you are using an HDMI monitor, you won't see anything, just wait 10 minutes.
 
 - Set the all BOOT switch pins to OFF
 
-   ![switch](getting-started-res\switch.png)
+   ![switch](https://raw.githubusercontent.com/wiki/rushup/kitraGTI/getting-started-res/switch.png)
 
 - Turn on the board
 
