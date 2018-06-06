@@ -29,8 +29,7 @@ Check the [datasheet](https://github.com/rushup/KitraGTI/tree/master/Datasheets)
 
 ### 2.3 First setup
 
-- Unplug the board from any power supply
-
+- Be sure that the board is powered off and disconnected from any power supply
 
 - Flash a micro-SD card with the downloaded image
   ![img3](https://raw.githubusercontent.com/wiki/rushup/kitra530/getting-started-res/img3.1.png)
@@ -47,9 +46,17 @@ Check the [datasheet](https://github.com/rushup/KitraGTI/tree/master/Datasheets)
 
    -  **5GHz Wi-Fi prescription**: In the frequency band 5150-5350 MHz, the use of the KitraGTI with Wi-Fi wireless communications are restricted to indoor use only.
 
--  Plug an [USB TTL converter](https://www.amazon.it/Adafruit-954-Serial-interface-adapter/dp/B00CNUH6QG) to the debug strip. If you don't have one you can also plug a keyboard into the USB, and the HDMI to a monitor, but you won't see progress information during the programming.
+-  As a simple example of UART to USB converter you can use one of these:
+   -   https://www.digikey.com/product-detail/en/adafruit-industries-llc/954/1528-2128-ND/7064488
+   -   https://www.mouser.it/ProductDetail/Adafruit/954?qs=sGAEpiMZZMsMyYRRhGMFNg7907eNh002i%2fEnSsNEsb4%3d
 
-   ![debug](https://raw.githubusercontent.com/wiki/rushup/kitraGTI/getting-started-res/debug.png)
+Simply connect
+
+   -   BLACK to pin #4 (GND).
+   -   WHITE to pin #3 (TX of ARTIK and RX of USB converter).
+   -   GREEN to pin #2 (RX of ARTIK and TX of USB converter).
+
+![debug](https://raw.githubusercontent.com/wiki/rushup/kitraGTI/getting-started-res/debug.png)
 
 
 - Open the serial terminal on the PC and select the COM port of the device.
