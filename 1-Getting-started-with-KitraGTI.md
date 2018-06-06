@@ -8,7 +8,7 @@ Check the [datasheet](https://github.com/rushup/KitraGTI/tree/master/Datasheets)
 ### 2.1 Hardware required
 
 -   KitraGTI board
--   12V power supply
+-   12V/24V power supply
 -   1 micro-usb cable
 -   1 PC
 -   Wi-Fi access point with internet connection
@@ -68,7 +68,7 @@ Check the [datasheet](https://github.com/rushup/KitraGTI/tree/master/Datasheets)
 
   `screen /dev/ttyUSBX 115200`
 
-- Turn on the power supply (12V) 
+- Turn on the power supply (12V/24V) 
 
   For more information on how to supply the board check the datasheet)
 
