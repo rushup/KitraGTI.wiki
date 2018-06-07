@@ -9,9 +9,8 @@
 
 Lora requires two kind of devices to work:
 
--         Gateway
-
--         Devices
+- Gateway
+- Devices
 
 Devices only require the Lora radio to communicate with gateways.
 
@@ -19,7 +18,7 @@ Gateways manage the different devices that join the Lora network. Open source to
 
 Those are the tools required in a Gateway running on Linux:
 
--         **Lora-server + lora-app-server:**
+- **Lora-server + lora-app-server:**
 
 Provide a backend with a WebUI to configure the different devices on the network.
 
@@ -246,7 +245,7 @@ installed in the KitraGTI, so the forwarding address of “packet_forwarder” i
 
 `vi /etc/lora-gateway-bridge/lora-gateway-bridge.toml`
 
-![bridge](Y:\NOW\RUSHUP\KITRA GTI\DOC\LORA\KitraGTI-Lora-Brief-res\bridge.PNG)
+![bridge](https://raw.githubusercontent.com/wiki/rushup/kitraGTI/KitraGTI-Lora-Brief-res/bridge.PNG)
 
 
 
@@ -283,7 +282,7 @@ initialization configuration:
 
 - In Network servers, fill in the working frequency band of your own Lora gateway. The name in Network-server name can be set arbitrarily, but it is recommended to correspond to the regional frequency to facilitate differentiation.
 
-  ![s1](Y:\NOW\RUSHUP\KITRA GTI\DOC\LORA\KitraGTI-Lora-Brief-res\s1.PNG)
+  ![s1](https://raw.githubusercontent.com/wiki/rushup/kitraGTI/KitraGTI-Lora-Brief-res/s1.PNG)
 
 - Enter the name of the company/organization/individual you want in the
   Organization.
@@ -308,7 +307,7 @@ initialization configuration:
   - Join (OTAA / ABP) item, check "Supports join".
   - Keep other items as default.
 
-  ![s3](KitraGTI-Lora-Brief-res\s3.PNG)
+  ![s3](https://raw.githubusercontent.com/wiki/rushup/kitraGTI/KitraGTI-Lora-Brief-res/s3.PNG)
 
 Register a gateway in the server: **"Gateways → CREATE GATEWAY"**.
 Note that the Gateway name can only be filled with letters, numbers, and dash! The
@@ -333,7 +332,7 @@ Now go to
 added belongs. The place where you need to pay attention is Device EUI and
 Application key we got before.
 
-![s4](KitraGTI-Lora-Brief-res\s4.PNG)
+![s4](https://raw.githubusercontent.com/wiki/rushup/kitraGTI/KitraGTI-Lora-Brief-res/s4.PNG)
 
 **CONNECT DEVICE TO GATEWAY:**
 
