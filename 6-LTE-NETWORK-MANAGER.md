@@ -1,3 +1,4 @@
+This tutorial was tested with Quectel UC20 LTE module.
 
 Network Manager will automatically handle different kind of connection and switch between them if one goes down.
 
