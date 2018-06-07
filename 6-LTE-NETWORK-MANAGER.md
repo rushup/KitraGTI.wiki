@@ -1,4 +1,4 @@
-This tutorial was tested with Quectel UC20 LTE module.
+This tutorial was tested with Quectel UC20 LTE module and ZTE ME3630.
 
 Network Manager will automatically handle different kind of connection and switch between them if one goes down.
 
@@ -21,10 +21,20 @@ Check if the modem is detected:
 
 `mmcli -L`
 
+If you see a modem correctly, run:
+
+`nmcli dev`
+
+and check if you have a cdc-wdmx device, or a ttyUSBx device.
+
 Add the gsm connection:
 
 ```bash
 nmcli con add type gsm ifname cdc-wdm0 con-name <connection_name> apn <apn>
+
+or
+
+nmcli con add type gsm ifname ttyUSB1 con-name 4G apn ibox.tim.it
 ```
 
 ### Reset PCIE module during reboot
@@ -107,6 +117,20 @@ by default you have autoconnect-priority: -999, that means that has the lowest p
 To change it:
 
 `nmcli c mod  "Wired connection 1" connection.autoconnect-priority 100`
+
+### FAQ
+
+#### Issues with ZTE:
+
+Try to send the at command:
+
+AT+ZSWITCH=X
+
+on /dev/ttyUSB2 to switch internal mode.
+
+#### Debugging Modem
+
+`systemctl stop ModemManager && MmodemManager --debug`
 
 ### More
 
