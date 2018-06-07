@@ -1,4 +1,3 @@
-## LTE WITH CONNECTION MANAGER
 
 Network Manager will automatically handle different kind of connection and switch between them if one goes down.
 
