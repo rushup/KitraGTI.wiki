@@ -80,31 +80,23 @@ WantedBy=multi-user.target
 
 By default NetworkManager does not handle wired connections, so we need to do the following:
 
-`vi /etc/network/interfaces`
-
-Delete everything and put:
-
-```
-allow-hotplug eth0
-iface eth0 inet dhcp
-```
-
-then edit
-
 `vi /etc/NetworkManager/NetworkManager.conf`
 
 and change
 
 ```bash
-[ifupdown]
-managed=false
+[main]
+plugins=ifupdown,keyfile,ofono
+dns=dnsmasq
 ```
 
 to
 
 ```bash
-[ifupdown]
-managed=true
+[main]
+plugins=ifupdown,keyfile,ofono
+dns=dnsmasq
+ignore-carrier=no
 ```
 
 ### Change connection priority
