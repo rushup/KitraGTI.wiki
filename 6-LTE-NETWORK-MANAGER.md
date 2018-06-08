@@ -35,6 +35,10 @@ nmcli con add type gsm ifname cdc-wdm0 con-name <connection_name> apn <apn>
 or
 
 nmcli con add type gsm ifname ttyUSB1 con-name 4G apn ibox.tim.it
+
+then
+
+nmcli r wwan on
 ```
 
 ### Reset PCIE module during reboot
