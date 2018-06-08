@@ -5,15 +5,14 @@ Network Manager will automatically handle different kind of connection and switc
 Let's remove connman and install NetworkManager.
 
 ```bash
+apt-get update
+apt-get install network-manager modemmanager
+systemctl stop dnsmasq
+systemctl disable dnsmasq
 systemctl disable connman
 systemctl stop connman
-dhclient -r
-dhclient eth0
-apt-get remote connman
-apt-get install network-manager modemmanager
-systemctl stop dnqmasq
-systemctl disable dnsmasq
-systemctl enable NetworkManager-dispatcher.service
+systemctl enable NetworkManager
+systemctl enable ModemManager
 reboot
 ```
 
