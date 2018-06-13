@@ -6,8 +6,8 @@ nmcli con mod "Wired" ipv4.addresses "192.168.3.100/24"
 nmcli con mod "Wired" ipv4.method "manual"
 nmcli con mod "Wired" ipv4.gateway "192.168.3.254"
 # If you had a previus configuration, reset the peripheral
-ifconfig eth0 down
-ifconfig eth0 up
+nmcli conn down Wired
+nmcli conn up Wired
 ```
 
 You can set multiple addresses with comma (',') separation.
@@ -32,8 +32,8 @@ nmcli con mod "WiFi" ipv4.addresses "192.168.100.10/24"
 nmcli con mod "WiFi" ipv4.gateway "192.168.100.1"
 nmcli conn up WiFi
 # If you had a previus configuration, reset the peripheral
-ifconfig wlan0 down
-ifconfig wlan0 up
+nmcli conn down WiFi
+nmcli conn up WiFi
 ```
 
 #### Dynamic WiFi
