@@ -1,0 +1,86 @@
+#### Static ethernet
+
+```bash
+nmcli con add type ethernet con-name Wired ifname eth0
+nmcli con mod "Wired" ipv4.addresses "192.168.3.100/24"
+nmcli con mod "Wired" ipv4.method "manual"
+nmcli con mod "Wired" ipv4.gateway "192.168.3.254"
+# If you had a previus configuration, reset the peripheral
+ifconfig eth0 down
+ifconfig eth0 up
+```
+
+You can set multiple addresses with comma (',') separation.
+
+#### Dynamic ethernet
+
+```bash
+nmcli con mod "Wired" ipv4.method "auto"
+nmcli con mod "Wired" ipv4.addresses ""
+nmcli conn up Wired
+```
+
+#### Static WiFi
+
+```bash
+nmcli connection delete id WiFi # Delete old config
+nmcli con add type wifi ifname wlan0 con-name WiFi autoconnect yes ssid <SSID>
+nmcli con modify WiFi wifi-sec.key-mgmt wpa-psk
+nmcli con modify WiFi wifi-sec.psk <PSW>
+nmcli con mod "WiFi" ipv4.method "manual"
+nmcli con mod "WiFi" ipv4.addresses "192.168.100.10/24"
+nmcli con mod "WiFi" ipv4.gateway "192.168.100.1"
+nmcli conn up WiFi
+# If you had a previus configuration, reset the peripheral
+ifconfig wlan0 down
+ifconfig wlan0 up
+```
+
+#### Dynamic WiFi
+
+```bash
+nmcli connection delete id WiFi # Delete old config
+nmcli con add type wifi ifname wlan0 con-name WiFi autoconnect yes ssid <SSID>
+nmcli con modify WiFi wifi-sec.key-mgmt wpa-psk
+nmcli con modify WiFi wifi-sec.psk <PSW>
+nmcli con mod "WiFi" ipv4.method "auto"
+nmcli conn up WiFi
+```
+
+#### Modem
+
+```bash
+nmcli connection delete id MODEM # Delete old config
+mmcli -i 0 –pin 1234 # PIN code
+nmcli con add type gsm ifname ttyUSB2 con-name MODEM apn <apn>
+nmcli r wwan on
+```
+
+#### Enable/Disable interface
+
+```bash
+nmcli connection down id Wifi #Wifi down
+nmcli connection up id Wifi #Wifi up
+nmcli connection down id MODEM # Modem down
+nmcli connection up id MODEM # Modem up
+nmcli connection down id Wired # Ethernet down
+nmcli connection up id Wired # Ethernet up
+```
+
+### Dump parameters
+
+```bash
+nmcli conn s Wired # Wired is the connection name
+```
+
+### Set parameter
+
+```bash
+nmcli con mod Wired connection.autoconnect-priority 100 # ex. "connection.autoconnect-priority"
+```
+
+### Scan networks
+
+```bash
+iwlist wlan0 scan
+```

@@ -1,4 +1,4 @@
-This tutorial was tested with Quectel UC20 LTE module and ZTE ME3630.
+This tutorial was tested with Quectel EC21 LTE module and ZTE ME3630.
 
 Network Manager will automatically handle different kind of connection and switch between them if one goes down.
 
@@ -6,19 +6,23 @@ Let's remove connman and install NetworkManager.
 
 ```bash
 apt-get update
-apt-get install network-manager modemmanager
-systemctl stop dnsmasq
+apt-get install network-manager modemmanager ppp resolvconf
 systemctl disable dnsmasq
 systemctl disable connman
-systemctl stop connman
+systemctl disable pppd-dns
+systemctl disable NetworkManager-wait-online.service
+systemctl disable systemd-resolved
 systemctl enable NetworkManager
 systemctl enable ModemManager
 reboot
+# To start with a clean configuration, delete default wired connection
+nmcli connection delete id "Wired connection 1"
 ```
+
 
 Check if the modem is detected:
 
-`mmcli -L`
+`mmcli -m 0`
 
 If you see a modem correctly, run:
 
@@ -33,7 +37,7 @@ nmcli con add type gsm ifname cdc-wdm0 con-name <connection_name> apn <apn>
 
 or
 
-nmcli con add type gsm ifname ttyUSB1 con-name 4G apn ibox.tim.it
+nmcli con add type gsm ifname ttyUSB2 con-name 4G apn ibox.tim.it
 
 then
 
@@ -78,25 +82,37 @@ WantedBy=multi-user.target
 
 ### Fix wired connection not handled
 
-By default NetworkManager does not handle wired connections, so we need to do the following:
+There is an issue with nexell mac driver carrier detection, we need to make eth0 up before NetworkManager starts.
 
-`vi /etc/NetworkManager/NetworkManager.conf`
+vi /usr/bin/macchanger
 
-and change
+change:
 
 ```bash
-[main]
-plugins=ifupdown,keyfile,ofono
-dns=dnsmasq
+#!/bin/sh
+
+cd /sys/devices/platform/c0000000.soc/c00a6000.i2c/i2c-2/2-0050
+ifconfig eth0 hw ether $(od -tx1 -j 250 -An < eeprom | cut -c 2- | tr ' ' ':')
+
+HWaddr=`ifconfig -a | grep eth0 | grep HWaddr | sed 's/.*HWaddr //'`
+echo "ETH0_HWaddr: $HWaddr"
+
+exit 0
 ```
 
 to
 
 ```bash
-[main]
-plugins=ifupdown,keyfile,ofono
-dns=dnsmasq
-ignore-carrier=no
+#!/bin/sh
+
+cd /sys/devices/platform/c0000000.soc/c00a6000.i2c/i2c-2/2-0050
+ifconfig eth0 hw ether $(od -tx1 -j 250 -An < eeprom | cut -c 2- | tr ' ' ':')
+ifconfig eth0 up # Needed for nm carrier detection
+
+HWaddr=`ifconfig -a | grep eth0 | grep HWaddr | sed 's/.*HWaddr //'`
+echo "ETH0_HWaddr: $HWaddr"
+
+exit 0
 ```
 
 ### Change connection priority
@@ -125,8 +141,8 @@ on /dev/ttyUSB2 to switch internal mode.
 
 #### Debugging Modem
 
-`systemctl stop ModemManager && MmodemManager --debug`
+`systemctl stop ModemManager && ModemManager --debug`
 
 ### More
 
-For more information check [NetworkManager documentation](https://developer.gnome.org/NetworkManager/stable/).
+For more information check [NetworkManager documentation](https://developer.gnome.org/NetworkManager/stable/) or the next document in Github wiki.
