@@ -35,7 +35,7 @@ Last 48bit of eeprom represent an unique EUID.
 | ADC2  | NTC2            |
 | ADC3  | NTC1            |
 | ADC4  | AN_LED          |
-| ADC4  | AN_AC           |
+| ADC5  | AN_AC           |
 
 ### GPIO INPUT
 
