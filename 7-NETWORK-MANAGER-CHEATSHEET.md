@@ -94,3 +94,10 @@ nmcli con mod Wired connection.autoconnect-priority 100 # ex. "connection.autoco
 ```bash
 iwlist wlan0 scan
 ```
+
+### See available channels
+
+```bash
+iwlist wlan0
+```
+
