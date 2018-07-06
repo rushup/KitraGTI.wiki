@@ -54,6 +54,10 @@ nmcli con add type wifi ifname wlan0 con-name test autoconnect yes ssid test
 nmcli connection modify test 802-11-wireless.mode ap 802-11-wireless.band bg ipv4.method shared
 nmcli con modify test wifi-sec.key-mgmt wpa-psk
 nmcli con modify test wifi-sec.psk "test1234"
+# Set channel 5ghz
+nmcli conn mod test 802-11-wireless.band a 802-11-wireless.channel 140
+# Or set channel 2.4ghz
+nmcli conn mod test 802-11-wireless.band bg 802-11-wireless.channel 0
 nmcli con up test 
 ```
 
