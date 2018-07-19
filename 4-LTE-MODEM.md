@@ -1,3 +1,7 @@
+### Important:
+
+This guide shows how to use LTE without any network manager, if you have NetworkManager installed it already supports LTE and this guide is not needed.
+
 ### Requirements:
 
 - UC20/EC21 Mini PCIE module
