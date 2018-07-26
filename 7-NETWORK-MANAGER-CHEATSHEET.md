@@ -1,3 +1,7 @@
+From the stock image you may have some connection already installed, to clean it run:
+
+`nmcli conn delete id "Wired connection 1"`
+
 #### Static ethernet
 
 ```bash
@@ -15,6 +19,7 @@ You can set multiple addresses with comma (',') separation.
 #### Dynamic ethernet
 
 ```bash
+nmcli con add type ethernet con-name Wired ifname eth0
 nmcli con mod "Wired" ipv4.method "auto"
 nmcli con mod "Wired" ipv4.addresses ""
 nmcli conn up Wired
