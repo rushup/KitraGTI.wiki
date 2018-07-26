@@ -1,3 +1,5 @@
+## **This guide is required for image version < 1.1. If you have nmcli already installed, you can skip this.**
+
 This tutorial was tested with Quectel EC21 LTE module and ZTE ME3630.
 
 Network Manager will automatically handle different kind of connection and switch between them if one goes down.
