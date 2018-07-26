@@ -105,6 +105,14 @@ User and password are **root** by default.
 
 ### 3.1 Connect to WiFi
 
+Image version < 1.1 use connman as default connection manager. The lastest use NetworkManager.
+
+### NetworkManager
+
+Check the following commands: [LINK](https://github.com/rushup/KitraGTI/wiki/7-NETWORK-MANAGER-CHEATSHEET)
+
+### connman
+
 Connect to your Wi-Fi network:
 
 **Using connection manager**:
