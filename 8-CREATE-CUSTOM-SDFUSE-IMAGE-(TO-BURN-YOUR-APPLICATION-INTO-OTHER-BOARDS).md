@@ -59,8 +59,6 @@ To be sure the file was copied fully, if you get an error due to insufficient me
           * Check the boot partition with lsblk
           * Run dd if=/dev/\<partition\> of=/home/boot.img
        * In the rootfs partition replace the following:
-          * s5p6818-artik710-raptor-rev03.dtb
-          * Image
           * modules.img
           * boot.img
 
