@@ -6,8 +6,8 @@ From the stock image you may have some connection already installed, to clean it
 
 ```bash
 nmcli con add type ethernet con-name Wired ifname eth0
-nmcli con mod "Wired" ipv4.method "manual"
 nmcli con mod "Wired" ipv4.addresses "192.168.3.100/24"
+nmcli con mod "Wired" ipv4.method "manual"
 nmcli con mod "Wired" ipv4.gateway "192.168.3.254"
 # If you had a previus configuration, reset the peripheral
 nmcli conn down Wired
@@ -32,8 +32,8 @@ nmcli connection delete id WiFi # Delete old config
 nmcli con add type wifi ifname wlan0 con-name WiFi autoconnect yes ssid <SSID>
 nmcli con modify WiFi wifi-sec.key-mgmt wpa-psk
 nmcli con modify WiFi wifi-sec.psk <PSW>
-nmcli con mod "WiFi" ipv4.method "manual"
 nmcli con mod "WiFi" ipv4.addresses "192.168.100.10/24"
+nmcli con mod "WiFi" ipv4.method "manual"
 nmcli con mod "WiFi" ipv4.gateway "192.168.100.1"
 nmcli conn up WiFi
 # If you had a previus configuration, reset the peripheral
