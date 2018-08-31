@@ -6,8 +6,8 @@ From the stock image you may have some connection already installed, to clean it
 
 ```bash
 nmcli con add type ethernet con-name Wired ifname eth0
-nmcli con mod "Wired" ipv4.addresses "192.168.3.100/24"
 nmcli con mod "Wired" ipv4.method "manual"
+nmcli con mod "Wired" ipv4.addresses "192.168.3.100/24"
 nmcli con mod "Wired" ipv4.gateway "192.168.3.254"
 # If you had a previus configuration, reset the peripheral
 nmcli conn down Wired
