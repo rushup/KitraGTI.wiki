@@ -39,10 +39,9 @@ Install [node-red](https://github.com/rushup/Kitra710C-Kitra530/wiki/1-Getting-s
 
 Drag Set Leds Color node and set the parameters:
 
-`
-Index select led 1 or led 2
-Color is the RGB hexadecimal value
-`
+`Index selects led 1 or led 2`
+
+`Color is the RGB hexadecimal value`
 
 
 ## DISCLAIMERS
