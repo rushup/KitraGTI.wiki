@@ -35,7 +35,7 @@ echo 0 > green2/brightness
 ```
 # Controlling LEDs with node-red
 
-Install node-red on your board and from the palette manager install _node-red-contrib-kitragti_ package.
+Install [node-red](https://github.com/rushup/Kitra710C-Kitra530/wiki/1-Getting-started-with-Kitra710C-and-Kitra530#34-node-red-installation-ubuntu) on your board and from the palette manager install _node-red-contrib-kitragti_ package.
 
 Drag Set Leds Color node and set the parameters:
 
