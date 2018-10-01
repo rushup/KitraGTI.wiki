@@ -1,5 +1,7 @@
 The board is provided with two RGB leds that you can easily control from the userspace.
 
+# Controlling LEDs from the command line
+
 ```bash
 cd /sys/class/leds
 
@@ -31,6 +33,17 @@ echo 0 > blue2/brightness
 echo 0 > red2/brightness
 echo 0 > green2/brightness
 ```
+# Controlling LEDs with node-red
+
+Install node-red on your board and from the palette manager install _node-red-contrib-kitragti_ package.
+
+Drag Set Leds Color node and set the parameters:
+
+`
+Index select led 1 or led 2
+Color is the RGB hexadecimal value
+`
+
 
 ## DISCLAIMERS
 
