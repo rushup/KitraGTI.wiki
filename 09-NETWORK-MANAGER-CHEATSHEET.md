@@ -70,7 +70,7 @@ nmcli con up test
 
 ```bash
 nmcli connection delete id MODEM # Delete old config
-mmcli -i 0 –pin 1234 # PIN code
+mmcli -i 0 --pin 1234 # PIN code
 nmcli con add type gsm ifname ttyUSB2 con-name MODEM apn <apn>
 nmcli r wwan on
 ```
