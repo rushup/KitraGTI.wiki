@@ -89,7 +89,7 @@ Flash the board.
 
 Verify that everything is set up by doing `lsblk`, you should see the following:    
 
-![1542730758960](Y:\NOW\RUSHUP\Guide\MENDER\images\1542730758960.png)
+![1542730758960](https://user-images.githubusercontent.com/42864776/50338568-fa663d80-0514-11e9-90f0-0041e235b531.png)
 
 Mender is enabled as a service, so it will start after boot.
 
@@ -97,7 +97,7 @@ Mender is enabled as a service, so it will start after boot.
 
 - You need to modify `/etc/mender/mender.conf` and set the URL of your mender server :
 
-![1542730027246](Y:\NOW\RUSHUP\Guide\MENDER\images\1542730027246.png)
+![1542730027246](https://user-images.githubusercontent.com/42864776/50338571-fafed400-0514-11e9-8f72-c1f07df25a4e.png)
 
 - Copy the server certificate `server.crt` in /etc/mender/ as well (or modify the path if you copied it elsewhere).
 
@@ -125,7 +125,7 @@ Each board has a device type; an update configured for a certain device type wil
 
 - Authentication: The first time the device tries to connect to the server, you will see it under the device tab on the mender server. Click green check to authorize the device.
 
-![1542811411836](Y:\NOW\RUSHUP\Guide\MENDER\images\1542811411836.png)
+![1542811411836](https://user-images.githubusercontent.com/42864776/50338570-fa663d80-0514-11e9-91a4-683c09723223.png)
 
 ## Create a deployment
 
@@ -175,7 +175,7 @@ The update should start the first following time the client queries the server.
 
 When the board reboots, verify with `lsblk` that it has changed root partition.
 
-![1542730730177](Y:\NOW\RUSHUP\Guide\MENDER\images\1542730730177.png)
+![1542730730177](https://user-images.githubusercontent.com/42864776/50338572-fafed400-0514-11e9-96a5-90e63c8ba094.png)
 
 #### Possible errors
 
