@@ -83,7 +83,7 @@ Syntax to execute the command is:
 
 ## On the board
 
-Prepare a SD card with the image on <reference_link>.
+Prepare a SD card with the image at [Rushup.tech](https://www.rushup.tech/media/GTI_mender_release_v1.img).
 
 Flash the board.
 
