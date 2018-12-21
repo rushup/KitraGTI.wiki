@@ -133,7 +133,7 @@ cd iio:device1
 
 cat name #lsm6dsl_accel is returned
 
-cat sampling_frequency_avaiable #list supported sample rate
+cat sampling_frequency_available #list supported sample rate
 
 echo 26 > sampling_frequency #configure 26hz as sample rate
 
