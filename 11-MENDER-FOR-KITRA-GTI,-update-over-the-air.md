@@ -83,13 +83,13 @@ Syntax to execute the command is:
 
 ## On the board
 
-Prepare a SD card with the image at [Rushup.tech](https://www.rushup.tech/media/GTI_mender_release_v1.img).
+Prepare a SD card with the image on <reference_link>.
 
 Flash the board.
 
 Verify that everything is set up by doing `lsblk`, you should see the following:    
 
-![1542730758960](https://user-images.githubusercontent.com/42864776/50338568-fa663d80-0514-11e9-90f0-0041e235b531.png)
+![1542730758960](Y:\NOW\RUSHUP\Guide\MENDER\images\1542730758960.png)
 
 Mender is enabled as a service, so it will start after boot.
 
@@ -97,7 +97,7 @@ Mender is enabled as a service, so it will start after boot.
 
 - You need to modify `/etc/mender/mender.conf` and set the URL of your mender server :
 
-![1542730027246](https://user-images.githubusercontent.com/42864776/50338571-fafed400-0514-11e9-8f72-c1f07df25a4e.png)
+![1542730027246](Y:\NOW\RUSHUP\Guide\MENDER\images\1542730027246.png)
 
 - Copy the server certificate `server.crt` in /etc/mender/ as well (or modify the path if you copied it elsewhere).
 
@@ -125,7 +125,31 @@ Each board has a device type; an update configured for a certain device type wil
 
 - Authentication: The first time the device tries to connect to the server, you will see it under the device tab on the mender server. Click green check to authorize the device.
 
-![1542811411836](https://user-images.githubusercontent.com/42864776/50338570-fa663d80-0514-11e9-91a4-683c09723223.png)
+![1542811411836](Y:\NOW\RUSHUP\Guide\MENDER\images\1542811411836.png)
+
+##### State scripts [link](<https://docs.mender.io/1.7/artifacts/state-scripts>)
+
+Inside `/etc/mender/scripts` we store state scripts which are executed at different stages of mender cycle.
+Name convention is  `<STATE_NAME>_<ACTION>_<ORDERING_NUMBER>_<OPTIONAL_DESCRIPTION>`.
+
+Files must be executable.
+
+Inside this folder, we have also the `version` file which states the supported version.
+
+##### Data partition
+
+If you want some of the files to be persistent between updates, you can put them inside the data partition and have a link pointing to them inside the rootfs.
+
+For example if you want to store your connection configuration file, you can do: 
+
+```
+mv /etc/NetworkManager/system-connections/WiFi /mnt/data/WiFi
+ln -sf /mnt/data/WiFi /etc/NetworkManager/system-connections/WiFi
+```
+
+and put these lines inside a state script.
+
+When creating a mender artifact, files inside the data partition are ignored, so after the update the links  still have a reference to them.
 
 ## Create a deployment
 
@@ -175,7 +199,7 @@ The update should start the first following time the client queries the server.
 
 When the board reboots, verify with `lsblk` that it has changed root partition.
 
-![1542730730177](https://user-images.githubusercontent.com/42864776/50338572-fafed400-0514-11e9-96a5-90e63c8ba094.png)
+![1542730730177](Y:\NOW\RUSHUP\Guide\MENDER\images\1542730730177.png)
 
 #### Possible errors
 
