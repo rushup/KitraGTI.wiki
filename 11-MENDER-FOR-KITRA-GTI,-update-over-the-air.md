@@ -97,7 +97,7 @@ Mender is enabled as a service, so it will start after boot.
 
 - You need to modify `/etc/mender/mender.conf` and set the URL of your mender server :
 
-![1542730027246](Y:\NOW\RUSHUP\Guide\MENDER\images\1542730027246.png)
+![1542730027246](https://user-images.githubusercontent.com/42864776/51107325-c538cc80-17ee-11e9-8423-35e563d24079.png)
 
 - Copy the server certificate `server.crt` in /etc/mender/ as well (or modify the path if you copied it elsewhere).
 
