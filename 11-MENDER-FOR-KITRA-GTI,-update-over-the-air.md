@@ -89,7 +89,7 @@ Flash the board.
 
 Verify that everything is set up by doing `lsblk`, you should see the following:    
 
-![1542730758960](Y:\NOW\RUSHUP\Guide\MENDER\images\1542730758960.png)
+![1542730758960](https://user-images.githubusercontent.com/42864776/51107322-c4a03600-17ee-11e9-84fb-7c3462837da1.png)
 
 Mender is enabled as a service, so it will start after boot.
 
@@ -125,7 +125,7 @@ Each board has a device type; an update configured for a certain device type wil
 
 - Authentication: The first time the device tries to connect to the server, you will see it under the device tab on the mender server. Click green check to authorize the device.
 
-![1542811411836](Y:\NOW\RUSHUP\Guide\MENDER\images\1542811411836.png)
+![1542811411836](https://user-images.githubusercontent.com/42864776/51107324-c4a03600-17ee-11e9-974f-b34be3dfe957.png)
 
 ##### State scripts [link](<https://docs.mender.io/1.7/artifacts/state-scripts>)
 
@@ -216,7 +216,7 @@ The update should start the first following time the client queries the server.
 
 When the board reboots, verify with `lsblk` that it has changed root partition.
 
-![1542730730177](Y:\NOW\RUSHUP\Guide\MENDER\images\1542730730177.png)
+![1542730730177](https://user-images.githubusercontent.com/42864776/51107326-c538cc80-17ee-11e9-90e1-fe4e1ebe33b1.png)
 
 #### Possible errors
 
