@@ -15,7 +15,7 @@ To enable OTA deployment you need:
 
 Reference link: 
 
-1. [Official site](<https://docs.mender.io/1.3/administration/production-installation>)
+1. [Official site](<https://docs.mender.io/1.7/administration/production-installation>)
 
 Prerequisites:
 
@@ -51,7 +51,7 @@ On your host PC, you need to install mender-artifact in order to create artifact
 
 Reference link:
 
-1. [Official site](<https://docs.mender.io/1.3/artifacts/modifying-a-mender-artifact#create-a-new-mender-artifact>)
+1. [Official site](<https://docs.mender.io/1.7/artifacts/modifying-a-mender-artifact#create-a-new-mender-artifact>)
 
 To compile it you need [go language](<https://golang.org/dl/>) installed .
 
@@ -68,7 +68,7 @@ The path is important, it must stay in `go/src/github.com/mendersoftware/mender-
 Syntax to execute the command is:
 
 ```./mender-artifact
-./mender-artifact write rootfs-image -t artik-a710 -n update_1 -u rootfs.raw -o artifact.mender
+./mender-artifact write rootfs-image -t artik-a710 -n update_1 -u rootfs.raw -o artifact.mender -s /home/go/src/github.com/mendersoftware/mender-artifact/scripts/ArtifactReboot_Leave_10_copy-conn-conf-file
 ```
 
 `-t artik-a710` is the device type that states the compatibility of the update
@@ -79,7 +79,7 @@ Syntax to execute the command is:
 
 `-o artifact.mender`  is the output name of the artifact
 
-
+`-s  .../scripts/ArtifactReboot_Leave_10_copy-conn-conf-file  ` is the full path to the state script we want to inject in the artifact.  You can add several scripts by repeating the -s option. These scripts are executed after the update.
 
 ## On the board
 
@@ -129,27 +129,16 @@ Each board has a device type; an update configured for a certain device type wil
 
 ##### State scripts [link](<https://docs.mender.io/1.7/artifacts/state-scripts>)
 
-Inside `/etc/mender/scripts` we store state scripts which are executed at different stages of mender cycle.
+There are two types of state scripts, some are stored inside the rootfs and some are delivered with the artifact. State scripts are executed at different stages of mender update cycle.
 Name convention is  `<STATE_NAME>_<ACTION>_<ORDERING_NUMBER>_<OPTIONAL_DESCRIPTION>`.
 
-Files must be executable.
+Regarding the first type, inside `/etc/mender/scripts` we store scripts for Idle, Sync and Download stage.
 
-Inside this folder, we have also the `version` file which states the supported version.
+Files must be executable. Inside this folder, we have also the `version` file which states the supported version.
 
-##### Data partition
+**In our image, we provide a script Download_Enter_10_copy-conn-conf-file which saves the conf file of the Network Manager under the data partition before entering the download stage.**
 
-If you want some of the files to be persistent between updates, you can put them inside the data partition and have a link pointing to them inside the rootfs.
-
-For example if you want to store your connection configuration file, you can do: 
-
-```
-mv /etc/NetworkManager/system-connections/WiFi /mnt/data/WiFi
-ln -sf /mnt/data/WiFi /etc/NetworkManager/system-connections/WiFi
-```
-
-and put these lines inside a state script.
-
-When creating a mender artifact, files inside the data partition are ignored, so after the update the links  still have a reference to them.
+To restore the configurations, you have to create an artifact injected with a state script that will be run after the update. These scripts begin with "Artifact" in the name.
 
 ## Create a deployment
 
@@ -176,6 +165,34 @@ Use the mender-artifact to create the artifact.  (Check that the -n parameter is
 Example
 
 `./mender-artifact write rootfs-image -t artik-a710 -n update_2 -u rootfs.raw -o artifact.mender`
+
+To inject a state script you have to add it in the following way:
+
+```
+./mender-artifact write rootfs-image -t artik-a710 -n update_2 -u rootfs.raw -o artifact.mender -s <full-path/ArtifactReboot_Leave_10_copy-conn-conf-file>
+```
+
+The script to restore conf file is 
+
+```
+#!/bin/bash
+
+set -eE
+
+#get all files in data
+data_part_directory="/mnt/data/connections"
+connections=$(ls -1 $data_part_directory)
+
+network_manager_directory="/etc/NetworkManager/system-connections"
+rm -f $network_manager_directory/*
+
+
+#copy all connections
+for conn in $connections
+do
+	cp "$data_part_directory/$conn"  "$network_manager_directory/$conn"
+done
+```
 
 Eventually you can modify the rootfs directly on the host PC  (If you do so, remember that this update won't affect the board you modified unless you manually change the artifact_info name of the board):
 
