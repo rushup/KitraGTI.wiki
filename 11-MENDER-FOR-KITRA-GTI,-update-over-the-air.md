@@ -93,6 +93,7 @@ Each board has a device type; an update configured for a certain device type wil
 
 ### State scripts [link](<https://docs.mender.io/1.7/artifacts/state-scripts>)
 **Available only with version 2**
+
 There are two types of state scripts, some are stored inside the rootfs and some are delivered with the artifact. State scripts are executed at different stages of mender update cycle.
 Name convention is  `<STATE_NAME>_<ACTION>_<ORDERING_NUMBER>_<OPTIONAL_DESCRIPTION>`.
 
@@ -100,7 +101,7 @@ Regarding the first type, inside `/etc/mender/scripts` we store scripts for Idle
 
 Files must be executable. Inside this folder, we have also the `version` file which states the supported version.
 
-_**In our image, we provide a script Download_Enter_10_copy-conn-conf-file which saves the conf file of the Network Manager under the data partition before entering the download stage.**_
+_**In our image GTI_mender_release_V2, we provide a script Download_Enter_10_copy-conn-conf-file which saves the conf file of the Network Manager under the data partition before entering the download stage.**_
 
 To restore the configurations, you have to create an artifact injected with a state script that will be run after the update. These scripts begin with "Artifact" in the name.
 
