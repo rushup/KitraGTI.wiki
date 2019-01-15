@@ -45,42 +45,6 @@ sudo ./run up -d
 
 You can access the server entering in your browser the URL (mender.example.com for example) and logging in with the credentials of the user you created.
 
-## Mender-artifact
-
-On your host PC, you need to install mender-artifact in order to create artifacts from raw images.
-
-Reference link:
-
-1. [Official site](<https://docs.mender.io/1.7/artifacts/modifying-a-mender-artifact#create-a-new-mender-artifact>)
-
-To compile it you need [go language](<https://golang.org/dl/>) installed .
-
-Then:
-
-```
-git clone https://github.com/mendersoftware/mender-artifact.git
-cd mender-artifact
-make
-```
-
-The path is important, it must stay in `go/src/github.com/mendersoftware/mender-artifact`
-
-Syntax to execute the command is:
-
-```./mender-artifact
-./mender-artifact write rootfs-image -t artik-a710 -n update_1 -u rootfs.raw -o artifact.mender -s /home/go/src/github.com/mendersoftware/mender-artifact/scripts/ArtifactReboot_Leave_10_copy-conn-conf-file
-```
-
-`-t artik-a710` is the device type that states the compatibility of the update
-
-`-n update_1` is the update version <u>(it must coincide with the version inside the rootfs)</u>
-
-`-u rootfs.raw` is the rootfs extracted from the board
-
-`-o artifact.mender`  is the output name of the artifact
-[Optional]
-`-s  .../scripts/ArtifactReboot_Leave_10_copy-conn-conf-file  ` is the full path to the state script we want to inject in the artifact.  You can add several scripts by repeating the -s option. These scripts are executed after the update.
-
 ## On the board
 
 Prepare a SD card with the image on <reference_link>.
@@ -127,7 +91,7 @@ Each board has a device type; an update configured for a certain device type wil
 
 ![1542811411836](https://user-images.githubusercontent.com/42864776/51107324-c4a03600-17ee-11e9-974f-b34be3dfe957.png)
 
-##### State scripts [link](<https://docs.mender.io/1.7/artifacts/state-scripts>)
+### State scripts [link](<https://docs.mender.io/1.7/artifacts/state-scripts>)
 **Available only with version 2**
 There are two types of state scripts, some are stored inside the rootfs and some are delivered with the artifact. State scripts are executed at different stages of mender update cycle.
 Name convention is  `<STATE_NAME>_<ACTION>_<ORDERING_NUMBER>_<OPTIONAL_DESCRIPTION>`.
@@ -136,9 +100,47 @@ Regarding the first type, inside `/etc/mender/scripts` we store scripts for Idle
 
 Files must be executable. Inside this folder, we have also the `version` file which states the supported version.
 
-**In our image, we provide a script Download_Enter_10_copy-conn-conf-file which saves the conf file of the Network Manager under the data partition before entering the download stage.**
+_**In our image, we provide a script Download_Enter_10_copy-conn-conf-file which saves the conf file of the Network Manager under the data partition before entering the download stage.**_
 
 To restore the configurations, you have to create an artifact injected with a state script that will be run after the update. These scripts begin with "Artifact" in the name.
+
+## Mender-artifact
+
+On your host PC, you need to install mender-artifact in order to create artifacts from raw images.
+
+Reference link:
+
+1. [Official site](<https://docs.mender.io/1.7/artifacts/modifying-a-mender-artifact#create-a-new-mender-artifact>)
+
+To compile it you need [go language](<https://golang.org/dl/>) installed .
+
+Then:
+
+```
+git clone https://github.com/mendersoftware/mender-artifact.git
+cd mender-artifact
+make
+```
+
+The path is important, it must stay in `go/src/github.com/mendersoftware/mender-artifact`
+
+Syntax to execute the command is:
+
+```./mender-artifact
+./mender-artifact write rootfs-image -t artik-a710 -n update_1 -u rootfs.raw -o artifact.mender -s /home/go/src/github.com/mendersoftware/mender-artifact/scripts/ArtifactReboot_Leave_10_copy-conn-conf-file
+```
+
+`-t artik-a710` is the device type that states the compatibility of the update
+
+`-n update_1` is the update version <u>(it must coincide with the version inside the rootfs)</u>
+
+`-u rootfs.raw` is the rootfs extracted from the board
+
+`-o artifact.mender`  is the output name of the artifact
+
+[Optional]
+
+`-s  .../scripts/ArtifactReboot_Leave_10_copy-conn-conf-file  ` is the full path to the state script we want to inject in the artifact.  You can add several scripts by repeating the -s option. These scripts are executed after the update.
 
 ## Create a deployment
 
