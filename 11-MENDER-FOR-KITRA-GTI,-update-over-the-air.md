@@ -78,7 +78,7 @@ Syntax to execute the command is:
 `-u rootfs.raw` is the rootfs extracted from the board
 
 `-o artifact.mender`  is the output name of the artifact
-
+[Optional]
 `-s  .../scripts/ArtifactReboot_Leave_10_copy-conn-conf-file  ` is the full path to the state script we want to inject in the artifact.  You can add several scripts by repeating the -s option. These scripts are executed after the update.
 
 ## On the board
@@ -128,7 +128,7 @@ Each board has a device type; an update configured for a certain device type wil
 ![1542811411836](https://user-images.githubusercontent.com/42864776/51107324-c4a03600-17ee-11e9-974f-b34be3dfe957.png)
 
 ##### State scripts [link](<https://docs.mender.io/1.7/artifacts/state-scripts>)
-
+**Available only with version 2**
 There are two types of state scripts, some are stored inside the rootfs and some are delivered with the artifact. State scripts are executed at different stages of mender update cycle.
 Name convention is  `<STATE_NAME>_<ACTION>_<ORDERING_NUMBER>_<OPTIONAL_DESCRIPTION>`.
 
