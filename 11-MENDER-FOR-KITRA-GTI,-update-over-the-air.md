@@ -47,7 +47,7 @@ You can access the server entering in your browser the URL (mender.example.com f
 
 ## On the board
 
-Prepare a SD card with the image on <reference_link>.
+Prepare a SD card with the [mender image v2](https://www.rushup.tech/media/GTI_mender_release_v2.img).
 
 Flash the board.
 
@@ -119,7 +119,8 @@ Then:
 
 ```
 git clone https://github.com/mendersoftware/mender-artifact.git
-cd mender-artifact
+cd $GOPATH/src/github.com/mendersoftware/mender-artifact/
+git fetch origin && git checkout 2.4.0
 make
 ```
 
